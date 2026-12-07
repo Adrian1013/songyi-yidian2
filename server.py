@@ -36,7 +36,7 @@ def archive_context():
     except Exception as e: print('[archive read]',e,flush=True); return ''
 
 def model(messages):
-    payload={'model':MODEL,'messages':[{'role':'system','content':SYSTEM+archive_context()}]+messages[-12:],'temperature':.6,'max_tokens':500}
+    payload={'model':MODEL,'messages':[{'role':'system','content':SYSTEM+archive_context()}]+messages[-12:],'temperature':.6,'max_tokens':1500}
     h={'Content-Type':'application/json'}
     if API_KEY: h['Authorization']='Bearer '+API_KEY
     try:
